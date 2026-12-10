@@ -27,7 +27,7 @@ payer                          AevumPay                         merchant
 
 | Item | Address |
 |---|---|
-| AevumPay | **TBD — deploy pending faucet gas (see below)** |
+| AevumPay | `0x5859864930EE073C51EaB7d3d4BB2A51e80052D2` (verified on Blockscout) |
 | tUSD8 (official) | `0x456569838f1d43009A91ebA4263147Afd7233483` (6 decimals) |
 | tQDAY faucet | `0x33d19Bde2e1798c13808f17BfBa1780b28e4bACC` |
 | tUSD8 faucet | `0x4551B2a3dE4F43e6613E23edf798Ab4FB0211564` (drip 1 tUSD8) |
@@ -37,11 +37,14 @@ payer                          AevumPay                         merchant
 Deployer (testnet-only throwaway): `0x6C4F0Ae9912674f88aF695C5583Bf2dDd174f32e`
 Demo merchant (receives only): `0xafCda03810C1F06Ead618dd588dAE0d963Ab8674`
 
-> **Deploy status (17 Nov 2026):** the contract is built and fully tested
-> locally (19/19 forge tests pass), but the deployer wallet holds 0 tQDAY and
-> the faucet relay at faucet.qday.info is captcha-gated — it cannot be claimed
-> from a headless script. Deployment is a single command once the wallet is
-> funded; see `BUILD-TRANSCRIPT.md` for the exact unblock step.
+> **Deploy status (10 Dec 2026): DEPLOYED + VERIFIED + DEMO OK.** Contract
+> `0x5859864930EE073C51EaB7d3d4BB2A51e80052D2`, deploy tx
+> `0xaf26534f116d024930c4cc9dd0a66a2d30c3d9af103076c48b9e7d7e62ccb6b0`
+> (block 5346214), source verified on Blockscout. End-to-end demo (invoice #0,
+> 0.50 tUSD8: approve → create → fund escrow → confirm) completed, final
+> status Released, escrow 0. Full record in `deployments/aevum-testnet.json`.
+> Note: first deploy (Cancun EVM) hit an MCOPY `eth_call` incompatibility on
+> the Aevum RPC; rebuilt with `evm_version = "shanghai"` and redeployed.
 
 ## Repository layout
 
